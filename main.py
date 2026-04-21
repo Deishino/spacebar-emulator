@@ -7,6 +7,8 @@ import sys
 
 automation_enabled = False
 
+keybind_for_toggle = "`"
+
 def press_spacebar():
     if not automation_enabled:
         return
@@ -16,7 +18,6 @@ def press_spacebar():
 def automation_loop():
     while True:
         if automation_enabled:
-            print("Attempting to jump")
             press_spacebar()
             time.sleep(0.001)
         else:
@@ -34,9 +35,9 @@ if __name__ == "__main__":
     try:
         print("Hello!")
         print("This script is to emulate continous spacebar keyboard hits in order to emulate \nrepeated jumping in games or skipping cutscenes in games.")
-        print("Press '/' to toggle automation on/off.")
+        print(f"Press '{keybind_for_toggle}' to toggle automation on/off.")
         
-        keyboard.add_hotkey("/", toggle_automation)
+        keyboard.add_hotkey(keybind_for_toggle, toggle_automation)
 
         automation_loop()
     
